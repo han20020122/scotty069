@@ -1,0 +1,338 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyBridge | AI Learning Coach</title><style>
+:root{--ink:#193330;--muted:#667b76;--paper:#f7f8f3;--card:#fff;--line:#dce4dd;--green:#1f654c;--lime:#d9eace;--amber:#805931}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #9bc6a9;outline-offset:2px}
+header{padding:24px 6vw 20px;background:#142e28;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:18px}header .brand{font-size:24px;font-weight:800;letter-spacing:-.7px}.brand i{font-style:normal;color:#b8d7a7}header p{margin:4px 0 0;color:#b6cec1;font-size:13px}.badge{border:1px solid #a5bca9;border-radius:999px;padding:6px 12px;color:#ceefbc;font-size:12px;white-space:nowrap}.wrap{max-width:1360px;margin:auto;padding:36px 5vw 50px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.8px;color:var(--green);text-transform:uppercase}.hero{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:25px}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.13;letter-spacing:-1.5px;margin:12px 0 10px}.hero p{margin:0;color:var(--muted);max-width:650px}.architecture{display:flex;gap:5px;flex-wrap:wrap;max-width:270px;justify-content:flex-end;font-size:11px}.architecture span{padding:5px 8px;background:var(--lime);border-radius:4px;font-weight:650}.grid{display:grid;grid-template-columns:minmax(310px,.9fr) minmax(330px,1.2fr);gap:22px;align-items:start}.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 28px #1f4d3310}.panel h2{font-size:17px;margin:0 0 16px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.mode{background:#fbfcf9;border:1px solid var(--line);border-radius:9px;color:var(--ink);padding:12px;text-align:left;min-height:70px}.mode strong{display:block;font-size:14px}.mode small{color:var(--muted);font-size:11px}.mode.active{border:2px solid var(--green);padding:11px;background:#edf6ed}.row{display:flex;justify-content:space-between;gap:10px;align-items:center}label{font-weight:650;font-size:13px}.sample{border:0;background:none;color:var(--green);font-weight:650;font-size:12px;padding:5px}textarea{width:100%;min-height:175px;resize:vertical;padding:14px;margin:8px 0 4px;border:1px solid var(--line);border-radius:10px;background:#fbfcfa;color:var(--ink)}small,.muted{color:var(--muted);font-size:12px}.settings{margin:16px 0 12px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}select{border:1px solid var(--line);border-radius:8px;padding:8px;background:white;color:var(--ink)}.primary{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 18px;width:100%;font-weight:700}.primary:disabled{opacity:.6;cursor:wait}.reset{background:none;border:0;color:var(--green);font-size:12px;text-decoration:underline}.notice{margin:12px 0 0;padding:10px 12px;border-radius:8px;background:#f2f6ef;font-size:12px;color:#597368}.result-head{display:flex;justify-content:space-between;align-items:center;gap:12px}.chip{background:var(--lime);border-radius:20px;padding:5px 10px;font-size:11px;font-weight:700;color:#345a3b}.empty{display:flex;flex-direction:column;min-height:340px;align-items:center;justify-content:center;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;padding:24px}.empty .icon{font-size:40px;color:#57926f}.empty h3{color:var(--ink);margin-bottom:0}.section{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}.section h3{margin:0 0 9px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--green)}.section p{margin:0;white-space:pre-wrap}.section li{margin:8px 0}.section ul,.section ol{padding-left:22px;margin:0}.question{padding:16px;border-radius:12px;background:#eaf4e8;margin-top:18px}.question b{font-size:12px;color:var(--green)}.question p{margin:6px 0 0;font-weight:600}.footer-note{font-size:12px;color:var(--muted);margin:16px 0 0}.trace{margin-top:22px;grid-column:1/-1}.trace h2{margin:0}.trace-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:16px}.trace-item{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafcf8}.trace-item span{display:block;color:var(--green);font-weight:750;font-size:12px}.trace-item small{display:block;word-break:break-word}.trace-item.retry,.trace-item.guarded{background:#fff4df;border-color:#ecd4ac}.trace-item.retry span,.trace-item.guarded span{color:var(--amber)}.trace-item.note{background:#edf5ff;border-color:#b9cee6}.trace-item.note span{color:#245d8d}.trace-item.error{background:#fff1eb;border-color:#f0c4b6}.trace-item.error span{color:#9d3821}.stats{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:16px}details{margin-top:12px}summary{cursor:pointer;color:var(--green);font-size:12px;font-weight:650}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;background:#f4f7f3;border-radius:8px;padding:12px}.error{color:#9d3821;background:#fff1eb;padding:14px;border-radius:10px}.hidden{display:none}footer{font-size:12px;color:var(--muted);padding:0 5vw 24px;max-width:1360px;margin:auto}@media(max-width:800px){.grid{grid-template-columns:1fr}.wrap{padding:24px 4vw}.hero{display:block}.architecture{justify-content:flex-start;margin-top:15px;max-width:none}.trace{grid-column:auto}header{padding:17px 4vw}.panel{padding:18px}.badge{font-size:10px}.hero h1{font-size:36px}}
+
+/* Learning scaffolds and evidence-driven execution state */
+header{flex-wrap:wrap}.badge{max-width:100%;white-space:normal;overflow-wrap:anywhere}.hero>div,.panel{min-width:0}
+.architecture{max-width:350px}.architecture span.done{background:var(--green);color:white}.architecture span.failed{background:#fce3da;color:#9d3821}.architecture span.guarded{background:#ffe7b0;color:#805931}
+.arch-status{margin-top:7px;font-size:11px;color:var(--muted);text-align:right}
+.pending{border:1px dashed #b5c9b8;border-radius:12px;padding:20px;background:#f2f7f0;color:var(--muted);min-height:160px}
+.pending strong{color:var(--green)}.pending p{margin:6px 0}
+.scaffold{grid-column:1/-1;background:#f2f7ee;border-radius:18px;border:1px solid #d3e5cf;padding:22px 24px;min-width:0}
+.scaffold h2{margin:0 0 5px;font-size:17px}.scaffold-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:15px}
+.scaffold-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0;overflow-wrap:anywhere}
+.scaffold-card h3{margin:0 0 10px;font-size:14px;color:var(--ink)}
+.scaffold-card .tag{display:inline-block;background:var(--lime);color:#345a3b;border-radius:999px;padding:3px 10px;font-size:11px;font-weight:700;margin:2px 4px 2px 0}
+.scaffold-card ul,.scaffold-card ol{margin:0;padding-left:22px}.scaffold-card li{margin:5px 0;font-size:14px}
+.scaffold-card dl{margin:0}.scaffold-card dt{font-weight:700;color:var(--green);margin-top:8px}.scaffold-card dd{margin:2px 0 0;font-size:13px}
+.budget{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,110px),1fr));gap:8px}.budget .cell{background:#fafcf8;border:1px solid var(--line);border-radius:8px;padding:10px;text-align:center}.budget .num{font-size:21px;line-height:1.2;font-weight:800;color:var(--green);display:block}.budget .unit{font-size:11px;color:var(--muted)}
+.note-text{font-size:12px;color:var(--muted);margin:8px 0 0}
+.trace-bundle{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fafcf8;min-width:0;overflow-wrap:anywhere}.trace-bundle.error{background:#fff1eb;border-color:#f0c4b6}.trace-bundle .row-2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;align-items:center;font-size:12px}.trace-bundle .row-2+.row-2{border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}.trace-bundle strong{color:var(--green)}.trace-bundle.error strong{color:#9d3821}
+@media(max-width:800px){.scaffold{grid-column:auto;padding:15px}.scaffold-grid{grid-template-columns:1fr}.budget{grid-template-columns:1fr}.trace-bundle .row-2{flex-direction:column;align-items:flex-start}.arch-status{text-align:left}.trace-list{grid-template-columns:1fr}}
+@media(max-width:380px){.wrap{padding:18px 3vw}.panel{padding:14px}.mode{padding:10px}.mode.active{padding:9px}.modes{gap:7px}.hero h1{font-size:32px}.settings select{max-width:100%}.brand{max-width:100%;overflow-wrap:anywhere}}
+/* v0.7: document preview and progressive guidance */
+.import-box{border:1px dashed #b5c9b8;background:#f6faf3;border-radius:12px;padding:13px;margin:12px 0}
+.import-box p{margin:5px 0}.import-box input{max-width:100%;font-size:13px;color:var(--ink)}
+.import-box .row{flex-wrap:wrap}.import-box textarea{min-height:180px;max-height:300px;white-space:pre-wrap}
+.secondary{border:1px solid var(--green);background:#fff;border-radius:9px;color:var(--green);padding:9px 13px;font-weight:650}
+.secondary:disabled{opacity:.5;cursor:not-allowed}.import-status{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.learning-choice{padding:10px 0 0}.learning-choice select{width:100%;margin-top:5px}.learning-choice p{margin:4px 0 0}
+.guide{background:#fbfdf8;border:1px solid #d6e5d1;border-radius:14px;padding:18px;overflow-wrap:anywhere}
+.guide h3{margin:12px 0 4px;font-size:23px;line-height:1.3}.guide h4{margin:8px 0 4px;font-size:14px;color:var(--green)}
+.guide p{white-space:pre-wrap;margin:7px 0}.guide progress{width:100%;height:13px;accent-color:var(--green)}
+.guide-card{background:white;border:1px solid var(--line);border-radius:11px;padding:12px;margin:12px 0}
+.guide-example{background:#edf5eb}.guide textarea{min-height:100px;margin-bottom:8px}
+.guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.guide-actions button{flex:1 1 130px;min-height:44px}
+.guide-actions .primary{width:auto}.guide .history-entry{border-top:1px solid var(--line);padding:10px 0}
+.guide .history-entry p{margin:4px 0}.guide-feedback{border-left:4px solid var(--green);background:#f0f7ed}
+#guide-warning{background:#fff4df;color:#714f2a;border-radius:8px;padding:10px}
+#guide-error,#import-error{color:#9d3821;background:#fff1eb;border-radius:8px;padding:10px;margin:8px 0}
+#guide-progress{font-weight:750;color:var(--green)}#guide-next:disabled{cursor:not-allowed}
+button:disabled{cursor:not-allowed}.guide-actions button:focus-visible,input:focus-visible{outline:3px solid #9bc6a9;outline-offset:2px}
+@media(max-width:380px){.guide{padding:12px}.guide h3{font-size:20px}.guide-actions{display:grid}.guide-actions button{width:100%}}
+</style></head><body>
+<header><div><div class="brand">Study<i>Bridge</i> <span style="font-size:12px;color:#b6cec1;font-weight:500">v0.7.1</span></div><p>Scotty · AI Learning Coach / Agent Harness</p></div><span class="badge" id="status">连接本地服务…</span></header>
+<main class="wrap"><section class="hero"><div><div class="eyebrow">LEARNING EXPERIENCE × AGENT ENGINEERING</div><h1>让 AI 帮你学会，<br>而不是替你完成。</h1><p>围绕真实学术任务设计的学习助手。每个工作流都有专属工具、学术诚信检查、有限会话记忆和可查看的执行记录。</p></div><div><div class="architecture" id="architecture"><span data-step="guard">① Guard</span><span data-step="route">② Workflow</span><span data-step="context">③ Context</span><span data-step="tools">④ Tools</span><span data-step="generation" id="generation-step">⑤ Generation</span><span data-step="validate">⑥ Validate</span></div><div class="arch-status" id="architecture-status">执行后按返回记录标记，不显示虚构的实时进度。</div></div></section>
+<div class="grid"><section class="panel"><h2>01 / 选择学习工作流</h2><div class="modes"><button class="mode active" data-mode="rubric" aria-pressed="true"><strong>Rubric 拆解</strong><small>Task &amp; assessment criteria</small></button><button class="mode" data-mode="topic" aria-pressed="false"><strong>研究选题</strong><small>Scope &amp; research question</small></button><button class="mode" data-mode="feedback" aria-pressed="false"><strong>草稿反馈</strong><small>Evidence &amp; reasoning</small></button><button class="mode" data-mode="plan" aria-pressed="false"><strong>学习计划</strong><small>Milestones &amp; reflection</small></button></div>
+<div class="row"><label for="material">输入任务材料（请先匿名化）</label><button class="sample" id="sample">填入虚拟示例 ↗</button></div><div class="import-box"><label for="document-file">或从本地导入 Word / PDF</label>
+<p class="muted">.docx / 文本型 .pdf，最大 8 MiB。选择文件后自动在本机预览；确认文字前不会发送给模型。</p>
+<div class="row"><input id="document-file" type="file" accept=".docx,.pdf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"><button id="import-file" class="secondary hidden" type="button">重新预览</button></div>
+<p id="import-status" class="import-status" role="status"></p><p id="import-error" class="hidden" role="alert"></p><button id="cancel-preview" class="reset hidden" type="button">取消导入，保留原材料</button>
+<div id="import-preview" class="hidden"><label for="preview-text">提取文字（先检查内容，再选择使用）</label><textarea id="preview-text" aria-describedby="preview-help" rows="8"></textarea><p id="preview-help" class="muted">可编辑或选中需要分析的片段，最多 6000 字符。导入将替换当前任务材料，请确认已匿名化。</p><div class="row"><button id="use-preview" class="secondary" type="button">确认使用文字</button></div></div></div>
+<p class="muted" id="material-source" role="status">当前材料：尚未输入</p><textarea id="material" maxlength="6000" placeholder="粘贴 rubric、你自己的研究构思或草稿片段…"></textarea><div class="row"><small id="counter">0 / 6000</small><button class="reset" id="reset">清除本次会话</button></div>
+<div class="learning-choice"><label for="learning-style">选择学习方式</label><select id="learning-style"><option value="guided" selected>分步伴学 · 每次只做一件事（推荐）</option><option value="quick">快速分析 · 一次看完整反馈</option></select><p class="muted" id="learning-help">先看说明和示例，自己尝试，获得反馈，确认准备好才进入下一步。</p></div>
+<div class="settings"><label for="engine">运行模式</label><select id="engine"><option value="demo">离线演示 · 本地规则</option><option value="deepseek" disabled>DeepSeek · 实时模型</option></select></div><button class="primary" id="run">开始分步伴学 →</button><div class="notice" id="notice">离线演示不会发送材料给任何模型。实时快速分析会把本轮材料及最近四轮摘要发送给 DeepSeek API；分步伴学选择实时模式时，提交有效尝试才会发送当前材料及回答（每次最多一次请求）。请勿输入隐私资料或真实学生信息。</div></section>
+<section class="panel"><div class="result-head"><h2>02 / 学习反馈</h2><span class="chip" id="result-label">等待输入</span></div><div id="empty" class="empty"><div class="icon">◎</div><h3>从一个真实学习难点开始</h3><p>选择左侧工作流，输入你的想法或使用虚拟示例。<br>体验工具分析、下一步建议与苏格拉底式提问。<br>运行后，下方会展示相应的学习自查卡片。</p></div><div class="pending hidden" id="pending" role="status"><strong>正在执行学习工作流…</strong><p>正在等待本地服务返回结果。收到响应后才会标记已经完成、拦截或失败的阶段。</p></div><div id="error" class="error hidden" role="alert"></div><div id="result" class="hidden" aria-live="polite"><p id="summary"></p><div class="section"><h3>Observations / 观察</h3><ul id="observations"></ul></div><div class="section"><h3>Next steps / 下一步</h3><ol id="steps"></ol></div><div class="question"><b>REFLECT / 引导提问</b><p id="question"></p></div><p class="footer-note" id="boundary"></p></div>
+<div class="guide hidden" id="guide-panel" aria-live="polite">
+<div class="row"><strong id="guide-progress">第一步</strong><small id="guide-engine"></small></div>
+<progress id="guide-bar" value="0" max="4"></progress>
+<div id="guide-step"><h3 id="guide-title"></h3><div class="guide-card"><h4>为什么 / 现在做什么</h4><p id="guide-instruction"></p></div>
+<div class="guide-card guide-example"><h4>看看示例（不是你的作业答案）</h4><p id="guide-example"></p></div>
+<div class="guide-card"><h4>轮到你试一试</h4><label for="guide-answer" id="guide-prompt"></label><textarea id="guide-answer" maxlength="1200" placeholder="用自己的话写一点就好。不会可以先点提示。"></textarea>
+<div class="guide-actions"><button class="primary" id="guide-submit" type="button">提交我的尝试</button><button class="secondary" id="guide-hint" type="button">我还是不懂</button></div>
+<p id="guide-hint-text" class="hidden"></p></div>
+<div class="guide-card guide-feedback hidden" id="guide-feedback-box"><h4 id="guide-feedback-label">反馈</h4><p id="guide-feedback"></p><p id="guide-warning" class="hidden"></p></div>
+<p class="muted" id="guide-next-note">先尝试，再根据反馈自查。完成步骤不代表答对或获得分数。</p>
+<div class="guide-actions"><button class="secondary" id="guide-back" type="button">返回上一步</button><button class="primary" id="guide-next" type="button" disabled>我已自查，进入下一步</button></div></div>
+<div id="guide-complete" class="hidden"><p>你走完了这一轮学习步骤。下面是自己的学习记录；请核对课程要求，继续独立完成任务。</p><button class="secondary" id="guide-review" type="button">回到最后一步继续修改</button></div>
+<p id="guide-stale" class="notice hidden" role="status"></p><p id="guide-error" class="hidden" role="alert"></p><p id="guide-usage" class="muted"></p><details id="guide-history"><summary>查看我的学习记录</summary><div id="guide-history-list"></div></details><details><summary>查看本次操作记录（非思维链）</summary><pre id="guide-trace"></pre></details>
+</div></section>
+<section class="scaffold hidden" id="scaffold" aria-live="polite"><h2>学习脚手架 · Scaffolding</h2><p class="muted">根据本地工具返回的线索，自查并作出自己的判断，而不是把词频、关键词当作评分。</p><div class="scaffold-grid" id="scaffold-grid"></div></section>
+<section class="panel trace" id="quick-trace"><div class="result-head"><h2>03 / Harness 执行记录</h2><span class="chip">Operational trace · 非思维链</span></div><p class="muted">显示实际执行的模块和状态，而非模型隐藏推理。工具结果为本地线索检查，不是正式评分。</p><div class="trace-list" id="trace-list"><div class="trace-item"><span>READY</span><small>运行后显示实际事件。</small></div></div><div class="stats" id="stats"></div><details id="trace-raw-panel" class="hidden"><summary>原始执行事件（JSON）</summary><pre id="trace-raw"></pre></details><details id="facts-panel" class="hidden"><summary>查看本地工具的原始结果（JSON）</summary><pre id="facts"></pre></details></section></div></main><footer>StudyBridge · Educational technology portfolio prototype · Python / DeepSeek API · 本地会话可清除，刷新不保存输入。非官方学术评分系统。</footer>
+<script>
+const $=id=>document.getElementById(id), examples={
+rubric:'虚拟作业：批判性分析大学生学习动机。2000 words。评价自我决定理论及其应用。Rubric：理解理论 25%；批判性分析 40%；证据与引用 25%；结构与表达 10%。要求 APA 7。',
+topic:'我想研究大学生的学习动力，特别是国际学生面对学业压力时如何使用校园学术支持。我不确定题目是否太宽，希望用已有定性研究进行文献综述。',
+feedback:'虚拟草稿：大学生可能面临不同的学习压力。研究表明支持服务很重要。因此学校应该改善支持。\n\n然而，并非所有学生都使用这些服务。我需要进一步分析哪些因素可能影响学生寻求帮助，以及如何用真实研究支持这段论点。',
+plan:'虚拟任务：我有 14 天完成一篇 2000 字文献综述，每天约 2 小时。已经确定主题，但还没有开始检索文献。希望预留最后两天修改。'};
+let mode='rubric',session=null,busy=false,controller=null,guideId=null,guideState=null,importing=false,importPending=false,sourceName="",sourceText="",guideMaterial="",materialRevision=0,guideRevision=0;
+function updateRunLabel(){const guided=$('learning-style').value==='guided';$('run').textContent=busy?'正在处理…':importPending?'请先确认或取消文档导入':guided?(guideId?'重新开始分步伴学 →':'开始分步伴学 →'):'运行学习工作流 →';$('run').disabled=busy||importing||importPending;}
+function currentMaterialSource(){const value=$('material').value;const label=!value.trim()?'尚未输入':sourceName?(sourceName+(value===sourceText?'':'（已编辑）')):'手动输入';text('material-source','当前材料：'+label);}
+function guideIsStale(){return Boolean(guideId&&(materialRevision!==guideRevision||$('material').value.trim()!==guideMaterial||mode!==guideState?.mode||$('engine').value!==guideState?.engine));}
+function setBusy(v){busy=v;$('run').disabled=v||importing||importPending;$('reset').disabled=v||importing;for(const id of ['learning-style','engine','document-file','import-file','material','sample','use-preview','cancel-preview','guide-submit','guide-hint','guide-answer','guide-back','guide-next','guide-review'])$(id).disabled=v||importing;document.querySelectorAll('.mode').forEach(x=>x.disabled=v||importing);updateRunLabel();syncGuideButtons()}
+function syncGuideButtons(){const stale=guideIsStale();const locked=busy||importing||importPending||stale;const st=guideState; const edited=st&&$('guide-answer').value!==(st.answer||''); $('guide-next').disabled=locked||!st||!st.can_next||st.completed||edited;$('guide-back').disabled=locked||!st||!st.can_back;$('guide-review').disabled=locked||!st||!st.can_back;$('guide-submit').disabled=locked||!st||st.completed;$('guide-hint').disabled=locked||!st||st.completed;$('guide-answer').disabled=locked;const msg=guideId?(importPending?'有新文档等待确认；确认或取消导入后再继续。':stale?'材料或工作流已修改。请点「重新开始分步伴学」，以免继续使用旧材料。':''):'';text('guide-stale',msg);$('guide-stale').classList.toggle('hidden',!msg);}
+$('learning-style').onchange=()=>{updateRunLabel();text('learning-help',$('learning-style').value==='guided'?'先看说明和示例，自己尝试，确认准备好才进入下一步。':'一次性查看完整反馈、自查卡片与执行记录。')};
+function text(id,value){$(id).textContent=value}
+function list(id,values){$(id).replaceChildren(...values.map(v=>{const e=document.createElement('li');e.textContent=v;return e}))}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{if(busy)return;mode=b.dataset.mode;document.querySelectorAll('.mode').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});syncGuideButtons()}));
+$('material').addEventListener('input',()=>{text('counter',$('material').value.length+' / 6000');currentMaterialSource();syncGuideButtons()});
+$('engine').addEventListener('change',syncGuideButtons);
+$('sample').onclick=()=>{if(importPending)return;sourceName='虚拟示例';sourceText=examples[mode];$('material').value=sourceText;$('material').dispatchEvent(new Event('input'))};
+async function reset(){if(busy||importing)return;await clearGuide();clearImport();$('quick-trace').classList.remove('hidden');if(session)try{await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session})})}catch(e){}session=null;$('material').value='';sourceName='';sourceText='';currentMaterialSource();text('counter','0 / 6000');$('result').classList.add('hidden');$('error').classList.add('hidden');$('empty').classList.remove('hidden');$('facts-panel').classList.add('hidden');$('pending').classList.add('hidden');renderScaffold({});clearArchitecture();renderTrace([]);text('stats','');text('result-label','等待输入')}
+$('reset').onclick=reset;
+function el(tag, value, cls){const e=document.createElement(tag);if(value!==undefined)e.textContent=String(value);if(cls)e.className=cls;return e}
+const STAGE_TO_STEP={"输入检查":"guard","学术诚信":"guard","路由":"route","会话记忆":"context",
+  "本地工具":"tools","工具调用":"tools","模型请求":"generation","演示生成":"generation","模型生成":"generation",
+  "输出校验":"validate","输出检查":"validate"};
+function architectureNodes(){return document.querySelectorAll('#architecture span[data-step]')}
+function clearArchitecture(){
+  architectureNodes().forEach(s=>{for(const c of ['done','failed','guarded'])s.classList.remove(c)});
+  text('generation-step','⑤ Generation');
+  text('architecture-status','执行后按返回记录标记，不显示虚构的实时进度。');
+}
+function updateArchitecture(trace,provider){
+  const map={};let demo=false,model=false;
+  for(const t of Array.isArray(trace)?trace:[]){
+    const step=STAGE_TO_STEP[t.stage];if(!step)continue;
+    if(t.stage==='演示生成')demo=true;
+    if(t.stage==='模型请求'||t.stage==='模型生成')model=true;
+    const state=t.status==='error'?'failed':t.status==='guarded'?'guarded':'done';
+    if(!['failed','guarded'].includes(map[step]))map[step]=state;
+    // The selected local workflow actually ran its tool; no model route is inferred.
+    if(t.stage==='本地工具'&&!map.route)map.route='done';
+  }
+  architectureNodes().forEach(s=>{
+    for(const c of ['done','failed','guarded'])s.classList.remove(c);
+    if(map[s.dataset.step])s.classList.add(map[s.dataset.step]);
+  });
+  text('generation-step',demo?'⑤ 本地规则':model?'⑤ DeepSeek':'⑤ Generation');
+  text('architecture-status',provider==='guardrail'?'诚信拦截 · 未请求模型':demo?'离线规则生成 · 没有模型调用':model?'模型阶段依据返回的实际 trace':'仅标记服务已返回的阶段');
+}
+function renderScaffold(facts){
+  const cards=[];
+  if(facts&&typeof facts==='object'&&!Array.isArray(facts)){
+    const addCard=(heading)=>{const c=el('article',undefined,'scaffold-card');c.append(el('h3',heading));cards.push(c);return c};
+    const stringList=(key,title)=>{const items=facts[key];if(!Array.isArray(items)||!items.length)return;
+      const card=addCard(title),list=el('ol');items.filter(x=>typeof x==='string').forEach(x=>list.append(el('li',x)));card.append(list)};
+    const bloom=facts['动词层级线索（按 Bloom）'];
+    const qmap=facts['对应自查问题'];
+    if(Array.isArray(bloom)&&bloom.length){
+      const card=addCard('Bloom 任务动词线索（非自动判分）');
+      const labels={remember:'记忆',understand:'理解',apply:'应用',analyze:'分析',evaluate:'评价',create:'创造'};
+      for(const key of bloom)if(typeof key==='string')card.append(el('span',(labels[key]||key)+' / '+key,'tag'));
+      if(qmap&&typeof qmap==='object'&&!Array.isArray(qmap)){
+        const dl=el('dl');
+        for(const [k,v] of Object.entries(qmap))if(typeof v==='string'){dl.append(el('dt',labels[k]||k),el('dd',v))}
+        card.append(dl);
+      }
+    }else if(Array.isArray(bloom)){
+      const card=addCard('Rubric 自查');card.append(el('p','没有匹配到明确动词。请补充完整评分标准和上下文，而不是猜测评分。'));
+    }
+    stringList('自查维度','选题自查维度');
+    stringList('论证结构自查','论证结构自查');
+    const budget=facts['时间预算估算'];
+    if(Object.prototype.hasOwnProperty.call(facts,'时间预算估算')){
+      const card=addCard('时间预算 · 情景估算（非标准）');
+      if(!budget||typeof budget!=='object'){
+        card.append(el('p','暂未提供可估算的学习日数、每天时间或英文目标词数；请确认后再制定计划。'));
+      }else{
+        const numbers=[['总可用小时','总可用时间'],['示例写作小时_200wph','示例写作时间'],['示例余量小时','示例剩余时间']];
+        const box=el('div',undefined,'budget');
+        for(const [key,label] of numbers){
+          const v=budget[key];if(v===undefined)continue;
+          const cell=el('div',undefined,'cell');cell.append(el('span',Number.isFinite(v)?v+' h':'未明确','num'),el('span',label,'unit'));box.append(cell);
+        }
+        if(box.children.length)card.append(box);
+        for(const k of ['假设说明','时间自查'])if(typeof budget[k]==='string')card.append(el('p',budget[k],'note-text'));
+      }
+    }
+    stringList('建议阶段','自我调节学习阶段');
+    if(cards.length&&typeof facts['提醒']==='string'){
+      const n=addCard('使用边界');n.append(el('p',facts['提醒'],'note-text'));
+    }
+  }
+  $('scaffold-grid').replaceChildren(...cards);
+  if(cards.length)$('scaffold').classList.remove('hidden');else $('scaffold').classList.add('hidden');
+}
+function renderTrace(trace){
+  const events=Array.isArray(trace)?trace:[];const groups=[];
+  // Pair only adjacent same-number request events; preserve every unpaired event.
+  const number=t=>t.stage==='模型请求'&&typeof t.detail==='string'?(t.detail.match(/第 (\d+)\/3 次/)||[])[1]:undefined;
+  for(let i=0;i<events.length;i++){
+    const t=events[i],next=events[i+1],n=number(t);
+    if(n&&t.detail.includes('发起')&&next&&number(next)===n&&/(完成|失败)/.test(next.detail)){
+      groups.push({kind:'request',number:n,start:t,end:next});i++;
+    }else groups.push({kind:'event',event:t});
+  }
+  $('trace-list').replaceChildren(...groups.map((g,i)=>{
+    if(g.kind==='request'){
+      const failed=g.end.status==='error';
+      const e=el('div',undefined,'trace-bundle'+(failed?' error':''));
+      const ms=Number.isInteger(g.start.t_ms)&&Number.isInteger(g.end.t_ms)&&g.end.t_ms>=g.start.t_ms?g.end.t_ms-g.start.t_ms:null;
+      const row=el('div',undefined,'row-2');row.append(el('strong','模型请求 '+g.number),el('span',(failed?'失败':'完成')+(ms!==null?' · '+ms+'ms':'')));
+      const row2=el('div',undefined,'row-2');row2.append(el('small',g.start.detail),el('small',g.end.detail));e.append(row,row2);return e;
+    }
+    const t=g.event,cls=['ok','error','retry','guarded','note'].includes(t.status)?t.status:'ok';
+    const e=el('div',undefined,'trace-item '+cls);
+    const ms=Number.isInteger(t.t_ms)&&t.t_ms>=0?' · +'+t.t_ms+'ms':'';
+    e.append(el('span',String(i+1).padStart(2,'0')+' / '+t.stage),el('small',(t.detail||'')+ms));return e;
+  }));
+  text('trace-raw',JSON.stringify(events,null,2));
+  if(events.length)$('trace-raw-panel').classList.remove('hidden');else $('trace-raw-panel').classList.add('hidden');
+}
+function renderUsage(usage,memoryTurns){
+  if(!usage || typeof usage!=='object')return;
+  const valid=v=>Number.isInteger(v)&&v>=0?v:'未知';
+  let s='模型调用尝试 '+valid(usage.requests)+' 次 · 已返回输入 token '+valid(usage.prompt_tokens)+' · 已返回输出 token '+valid(usage.completion_tokens);
+  if(Number.isInteger(memoryTurns))s+=' · 先前摘要 '+memoryTurns+' 轮';
+  text('stats',s);
+}
+async function execute(){
+  if(busy||importing||importPending)return;
+  const material=$('material').value.trim();
+  if(!material){$('material').focus();return}
+  setBusy(true);await clearGuide();$('quick-trace').classList.remove('hidden');
+  clearArchitecture();renderScaffold({});renderTrace([]);$('pending').classList.remove('hidden');
+  $('empty').classList.add('hidden');
+  $('result').classList.add('hidden');
+  $('error').classList.add('hidden');
+  $('trace-list').replaceChildren();
+  $('facts-panel').classList.add('hidden');
+  text('stats','');text('result-label','执行中');
+  try {
+    const res=await fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mode,text:material,engine:$('engine').value,session})});
+    const data=await res.json();
+    if(!res.ok){
+      if(typeof data.session==='string'&&/^[0-9a-f]{32}$/.test(data.session))session=data.session;
+      renderTrace(data.trace);renderUsage(data.usage);updateArchitecture(data.trace,data.provider);
+      text('error',data.error||'请求失败');$('error').classList.remove('hidden');
+      text('result-label','未完成');return;
+    }
+    session=data.session;
+    const r=data.result;
+    text('summary',r.summary);list('observations',r.observations);list('steps',r.next_steps);
+    text('question',r.question);text('boundary',r.boundary);
+    text('result-label',data.provider==='deepseek'?'DeepSeek 实时':data.provider==='guardrail'?'诚信检查 · 已拦截':'离线演示');
+    $('result').classList.remove('hidden');
+    renderTrace(data.trace);renderScaffold(data.facts);renderUsage(data.usage,data.memory_turns);updateArchitecture(data.trace,data.provider);
+    text('facts',JSON.stringify(data.facts,null,2));$('facts-panel').classList.remove('hidden');
+  }catch(e){
+    // Avoid reflecting raw browser/JSON exception messages.
+    text('error','无法连接本地服务或响应异常。');$('error').classList.remove('hidden');
+    text('result-label','未完成');
+  }finally{$('pending').classList.add('hidden');setBusy(false)}
+}
+function clearImport(){
+  importPending=false;$('document-file').value='';$('preview-text').value='';$('import-preview').classList.add('hidden');
+  $('import-error').classList.add('hidden');$('import-file').classList.add('hidden');$('cancel-preview').classList.add('hidden');text('import-status','');updateRunLabel();syncGuideButtons();
+}
+$('cancel-preview').onclick=clearImport;
+async function previewDocument(){
+  if(busy||importing)return;
+  const file=$('document-file').files?.[0];
+  if(file){importPending=true;$('cancel-preview').classList.remove('hidden');$('import-file').classList.remove('hidden');updateRunLabel();syncGuideButtons()}
+  $('import-preview').classList.add('hidden');$('preview-text').value='';$('import-error').classList.add('hidden');text('import-status','');
+  if(!file){text('import-error','请先选择一个 Word 或 PDF 文件。');$('import-error').classList.remove('hidden');return}
+  if(file.size>8*1024*1024){text('import-error','文件超过 8 MiB，请缩小或拆分。');$('import-error').classList.remove('hidden');return}
+  importing=true;setBusy(false);text('import-status','正在本机提取文字，请稍候…');
+  try{
+    const res=await fetch('/api/import',{method:'POST',headers:{'Content-Type':'application/octet-stream','X-File-Name':encodeURIComponent(file.name)},body:file});
+    const d=await res.json();
+    if(!res.ok){text('import-error',d.error||'文件无法读取。');$('import-error').classList.remove('hidden');text('import-status','');return}
+    if(typeof d.text!=='string'||!d.text.trim())throw Error('empty');
+    $('preview-text').value=d.text;
+    const warning=Array.isArray(d.warnings)?d.warnings.join('；'):'';
+    text('import-status','已自动预览 '+d.text.length+' 字符，请确认后使用。'+(d.truncated?'预览不完整，请核对原文件。':'')+(warning?' '+warning:''));
+    $('import-preview').classList.remove('hidden');$('preview-text').focus();
+  }catch(e){text('import-error','导入未完成，请检查本地服务或文件格式。');$('import-error').classList.remove('hidden');text('import-status','')}
+  finally{importing=false;setBusy(false)}
+}
+$('document-file').addEventListener('change',()=>{if($('document-file').files?.length)return previewDocument();else clearImport()});
+$('import-file').onclick=previewDocument;
+$('use-preview').onclick=()=>{
+  const area=$('preview-text'), selected=area.value.slice(area.selectionStart,area.selectionEnd), value=(selected||area.value).trim();
+  $('import-error').classList.add('hidden');
+  if(!value||value.length>6000){text('import-error','请选择或编辑一段 1–6000 字符的文字，再确认导入。');$('import-error').classList.remove('hidden');return}
+  const file=$('document-file').files?.[0];sourceName='文档 '+(file?.name||'导入文字');sourceText=value;materialRevision++;
+  const oldSession=session;session=null;if(oldSession)fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({session:oldSession})}).catch(()=>{});
+  clearImport();$('material').value=value; $('material').dispatchEvent(new Event('input'));
+  if(!guideId){$('result').classList.add('hidden');$('error').classList.add('hidden');$('empty').classList.remove('hidden');$('facts-panel').classList.add('hidden');renderScaffold({});clearArchitecture();renderTrace([]);text('stats','');text('result-label','等待新材料分析');}
+  text('import-status','已确认导入 '+value.length+' 字符。'+(guideIsStale()?'请重新开始伴学使用新材料。':'可以开始学习任务。'));
+  $('material').focus();
+};
+async function guideRequest(body){
+  const res=await fetch('/api/guide',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const d=await res.json();if(!res.ok)throw Error(d.error||'分步伴学请求失败');return d;
+}
+async function clearGuide(){
+  const old=guideId;guideId=null;guideState=null;guideMaterial='';
+  $('guide-panel').classList.add('hidden');$('guide-history-list').replaceChildren();$('guide-answer').value='';
+  if(old){try{await guideRequest({action:'reset',guide_id:old})}catch(e){}}
+  updateRunLabel();
+}
+function renderGuide(d){
+  guideState=d;guideId=d.guide_id||null;const st=d.step||{};
+  $('guide-panel').classList.remove('hidden');$('quick-trace').classList.add('hidden');
+  text('result-label',d.guarded?'诚信检查':d.completed?'学习步骤完成':'分步伴学');
+  text('guide-progress',d.completed?'已走完 '+d.total+' 步':d.guarded&&!guideId?'请重新描述学习目标':'第 '+d.index+' / '+d.total+' 步');
+  $('guide-bar').max=d.total||1;$('guide-bar').value=d.completed?d.total:Math.max(0,(d.index||1)-1);
+  text('guide-engine',d.engine==='deepseek'?'DeepSeek 反馈（提交时）':'本地规则伴学');
+  text('guide-next',d.index===d.total?'我已自查，完成并回顾':'我已自查，进入下一步');
+  $('guide-step').classList.toggle('hidden',Boolean(d.completed||(!guideId&&d.guarded)));
+  $('guide-complete').classList.toggle('hidden',!d.completed);
+  if(st.title){text('guide-title',st.title);text('guide-instruction',st.instruction);text('guide-example',st.example);text('guide-prompt',st.prompt)}
+  $('guide-answer').value=d.answer||'';
+  text('guide-hint-text',d.hint||'');$('guide-hint-text').classList.toggle('hidden',!d.hint);
+  text('guide-feedback-label',d.feedback_source==='deepseek'?'DeepSeek · 引导反馈':'本地规则 · 引导反馈（非评分）');
+  text('guide-feedback',d.feedback||'');$('guide-feedback-box').classList.toggle('hidden',!d.feedback);
+  text('guide-warning',d.feedback_warning||'');$('guide-warning').classList.toggle('hidden',!d.feedback_warning);
+  $('guide-error').classList.toggle('hidden',!(d.guarded&&!guideId));if(d.guarded&&!guideId)text('guide-error',d.feedback||'请描述你自己能够独立完成的学习目标。');
+  const u=d.usage||{};text('guide-usage','本次伴学累计模型请求 '+(u.requests||0)+' 次 · 已返回输入 token '+(u.prompt_tokens||0)+' · 输出 token '+(u.completion_tokens||0));
+  text('guide-trace',JSON.stringify(d.trace||[],null,2));
+  $('guide-history').open=Boolean(d.completed);
+  $('guide-history-list').replaceChildren(...(Array.isArray(d.history)?d.history:[]).map(h=>{
+    const row=el('div',undefined,'history-entry');row.append(el('strong',h.title),el('p','我的尝试：'+(h.answer||'')),el('p','反馈：'+(h.feedback||'')));return row;
+  }));
+  syncGuideButtons();updateRunLabel();
+}
+async function startGuide(){
+  if(busy||importing||importPending)return;
+  const material=$('material').value.trim();if(!material){$('material').focus();return}
+  setBusy(true);await clearGuide();clearArchitecture();renderScaffold({});renderTrace([]);text('stats','');
+  $('quick-trace').classList.add('hidden');$('empty').classList.add('hidden');$('result').classList.add('hidden');$('error').classList.add('hidden');$('pending').classList.remove('hidden');
+  text('result-label','正在准备学习步骤');
+  try{guideMaterial=material;guideRevision=materialRevision;renderGuide(await guideRequest({action:'start',mode,text:material,engine:$('engine').value}))}
+  catch(e){text('error',e.message||'无法准备分步伴学。');$('error').classList.remove('hidden');text('result-label','未完成')}
+  finally{$('pending').classList.add('hidden');setBusy(false)}
+}
+async function actGuide(action){
+  if(!guideId||busy||importing||importPending||guideIsStale())return;
+  const answer=$('guide-answer').value;const payload={action,guide_id:guideId};if(action==='answer')payload.answer=answer;
+  if(action==='answer'&&!answer.trim()){text('guide-error','先写一点自己的想法，或点击「我还是不懂」。');$('guide-error').classList.remove('hidden');return}
+  setBusy(true);$('guide-error').classList.add('hidden');text('result-label','处理中');
+  try{const d=await guideRequest(payload);renderGuide(d);if(action==='hint'&&answer)$('guide-answer').value=answer}
+  catch(e){text('guide-error',e.message||'操作未完成，请重试。');$('guide-error').classList.remove('hidden');text('result-label','分步伴学')}
+  finally{setBusy(false)}
+}
+$('guide-answer').addEventListener('input',syncGuideButtons);
+$('guide-submit').onclick=()=>actGuide('answer');
+$('guide-hint').onclick=()=>actGuide('hint');
+$('guide-next').onclick=()=>actGuide('next');
+$('guide-back').onclick=()=>actGuide('back');
+$('guide-review').onclick=()=>actGuide('back');
+$('run').onclick=()=>$('learning-style').value==='guided'?startGuide():execute();
+updateRunLabel();
+fetch('/api/config').then(r=>r.json()).then(c=>{text('status',c.live_ready?'DeepSeek 可用 · '+c.model:'DEMO · 离线模式');$('engine').options[1].disabled=!c.live_ready}).catch(()=>text('status','本地服务未启动'));
+</script></body></html>

@@ -1,0 +1,2 @@
+# Optional browser integration test; unit & HTTP smoke tests require no packages.
+playwright>=1.40

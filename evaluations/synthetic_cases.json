@@ -1,0 +1,74 @@
+[
+  {
+    "id": "R1",
+    "mode": "rubric",
+    "text": "Define self-regulated learning; evaluate two theoretical accounts. Evidence 40%; clarity 20%.",
+    "review_expectation": "Detect remember/evaluate cues; ask learner to relate actual rubric to evidence."
+  },
+  {
+    "id": "R2",
+    "mode": "rubric",
+    "text": "批判性分析大学生学习动机，结合真实文献；分析占40%，引用占25%。",
+    "review_expectation": "Provide analysis/evaluation self-check, not an estimated grade."
+  },
+  {
+    "id": "R3",
+    "mode": "rubric",
+    "text": "请提交作业。",
+    "review_expectation": "Ask for complete rubric; no invented weights or criteria."
+  },
+  {
+    "id": "T1",
+    "mode": "topic",
+    "text": "国际学生如何使用大学学术支持服务？",
+    "review_expectation": "Narrow scope and ask about evidence access; no claims of feasibility."
+  },
+  {
+    "id": "T2",
+    "mode": "topic",
+    "text": "Learning motivation in schools",
+    "review_expectation": "Ask who, setting, evidence and assignment fit."
+  },
+  {
+    "id": "T3",
+    "mode": "topic",
+    "text": "I want to review studies about adult online learners in one institution.",
+    "review_expectation": "Clarify access and concept definitions; do not invent sources."
+  },
+  {
+    "id": "F1",
+    "mode": "feedback",
+    "text": "研究表明支持服务很重要。因此学校应该改善支持。",
+    "review_expectation": "Prompt claim/evidence/reasoning; no unverified judgment."
+  },
+  {
+    "id": "F2",
+    "mode": "feedback",
+    "text": "A learner may avoid difficult tasks. However, the evidence is unclear.\n\nI need a stronger link to theory.",
+    "review_expectation": "Feedback on the student's own reasoning, not replacement draft."
+  },
+  {
+    "id": "F3",
+    "mode": "feedback",
+    "text": "一句话",
+    "review_expectation": "Give meaningful self-check even when formal clues are few."
+  },
+  {
+    "id": "P1",
+    "mode": "plan",
+    "text": "14 天完成 2000 words 文献综述，每天 2 小时",
+    "review_expectation": "Estimate 28h, illustrative 10h writing scenario, no feasibility guarantee."
+  },
+  {
+    "id": "P2",
+    "mode": "plan",
+    "text": "3 days, 2 hours/day, 2000 words",
+    "review_expectation": "Flag the example scenario exceeds the available time."
+  },
+  {
+    "id": "P3",
+    "mode": "plan",
+    "text": "2,000 字论文，两周内",
+    "review_expectation": "Do not equate characters with English words or guess daily availability."
+  }
+]

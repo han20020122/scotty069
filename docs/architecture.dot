@@ -1,0 +1,22 @@
+digraph StudyBridge {
+  graph [rankdir=TB,bgcolor="#F7FAF6",pad="0.38",nodesep="0.35",ranksep="0.55",fontname="DejaVu Sans",label="STUDYBRIDGE  /  Agent Harness data flow",labelloc=t,fontsize=23,fontcolor="#16372E"];
+  node [shape=box,style="rounded,filled",fillcolor="white",color="#B4C9B9",fontname="DejaVu Sans",fontsize=12,fontcolor="#16372E",margin="0.19,0.12"];
+  edge [color="#6F9986",fontname="DejaVu Sans",fontsize=10,fontcolor="#48665B",arrowsize=0.7];
+  ui [label="BROWSER UI\nSelect workflow · anonymized material",fillcolor="#DDEDE0"];
+  http [label="LOCAL HTTP SERVER\n/api/run · /api/config · /api/reset"];
+  guard [label="NORMALIZE + INTEGRITY GATE\nBlock / discuss / allow",fillcolor="#E8F4DD"];
+  refused [label="CATEGORY RESPONSE\nNo model call · no memory write",fillcolor="#FCEBDD",color="#D5A67B"];
+  ctx [label="CONTEXT + MANUAL ROUTER\n4 summaries/session · bounded tools"];
+  demo [label="OFFLINE DEMO\nLocal tool → rules\n0 model calls",fillcolor="#E6F0EE"];
+  live [label="DEEPSEEK (adapter)\n1 · forced tool selection"];
+  tool [label="READ-ONLY LOCAL TOOL\nWhitelist + empty args"];
+  synth [label="DEEPSEEK\n2 · coaching JSON\n3 · optional repair"];
+  valid [label="COMMON VALIDATION\nExact schema · length limits",fillcolor="#DDEDE0"];
+  fail [label="SAFE ERROR RESPONSE\nHTTP 502 · trace · known usage",fillcolor="#FCEBDD",color="#D5A67B"];
+  result [label="RESULT + BOUNDED SUMMARY\nScaffold · trace · usage",fillcolor="#DDEDE0"];
+  ui->http->guard;guard->refused[label="block"];guard->ctx[label="discuss / allow"];
+  ctx->demo[label="demo"];ctx->live[label="live"];
+  live->tool->synth->valid;demo->valid;
+  valid->result[label="success"];valid->fail[label="invalid / request failure",style=dashed];live->fail[style=dashed,constraint=false];synth->fail[style=dashed,constraint=false];
+  {rank=same;demo;live} {rank=same;result;fail}
+}
