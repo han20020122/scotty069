@@ -4,6 +4,13 @@ Portfolio prototype v0.7.1 · Python 3.10+ · 简体中文为主 · PDF 导入�
 
 > StudyBridge 帮大学生理解学术任务、缩小选题范围、审视已有草稿并制定学习计划，保留学生的自主思考。重点是可测试的 Agent Harness，而不是仅仅套一层聊天界面。
 
+
+## 🌐 在线体验（HR / 招聘方）
+
+**[点击这里直接体验 StudyBridge](https://studybridge-scotty.jocundroot14.chatgpt.site)** · 无需安装、登录或 API Key。
+
+在线版复用本仓库的 Python Harness、四个工作流、分步伴学及 Word/PDF 导入，在浏览器内运行。使用虚拟示例即可体验自动预览、提示、提交尝试及真实执行记录。在线版是明确标注的零模型调用演示；完整 DeepSeek 实时模式需按下方说明在本地运行。没有上传学生材料，也未部署生产级 DeepSeek 服务。
+
 ## 1. 三分钟上手（Mac）
 
 下载并解压 ZIP，使用 Finder 打开该文件夹，然后在终端进入其中。确认 Python 版本为 3.10 或更高。
@@ -144,7 +151,7 @@ python3 tests/smoke_v07.py
 
 ## 6. 隐私及边界
 
-只在 localhost 运行，未提供多租户身份验证、持久化数据库或公开部署。实时模式会把当前材料和会话内摘要发送给 DeepSeek API；使用匿名、虚拟材料，避免真实学生的姓名、作业、个人数据或未获允许的机构资料。供面试展示时使用模拟任务。不要把这个未经生产安全评估的本地版本直接暴露在公网。
+本仓库的 Python HTTP 服务只在 localhost 运行，未提供多租户身份验证、持久化数据库或生产部署；另有不调用真实模型的公开浏览器体验版。实时模式会把当前材料和会话内摘要发送给 DeepSeek API；使用匿名、虚拟材料，避免真实学生的姓名、作业、个人数据或未获允许的机构资料。供面试展示时使用模拟任务。不要把这个未经生产安全评估的本地版本直接暴露在公网。
 
 参考： [DeepSeek Chat Completions](https://api-docs.deepseek.com/api/create-chat-completion/) · [Tool Calls](https://api-docs.deepseek.com/guides/tool_calls/) · [JSON Output](https://api-docs.deepseek.com/guides/json_mode/)。
 
